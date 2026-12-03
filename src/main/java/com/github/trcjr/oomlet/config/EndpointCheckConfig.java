@@ -1,7 +1,7 @@
 package com.github.trcjr.oomlet.config;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.dataformat.yaml.YAMLMapper;
+import tools.jackson.databind.ObjectMapper;
+import tools.jackson.dataformat.yaml.YAMLMapper;
 import com.github.trcjr.oomlet.HttpEndpointCheck;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
