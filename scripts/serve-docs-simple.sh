@@ -49,19 +49,13 @@ echo "📊 Copying coverage reports to docs directory..."
 rm -rf docs/jacoco
 cp -r target/site/jacoco docs/
 
-# Install Jekyll dependencies in the container
-echo "📦 Installing Jekyll dependencies..."
-cd docs
-docker run --rm -v "$(pwd):/srv/jekyll" -w /srv/jekyll jekyll/jekyll:4.2.2 bundle install
-cd ..
-
-echo "🚀 Starting Jekyll server with Docker Compose..."
+echo "🚀 Starting Hugo server with Docker Compose..."
 echo "📱 Site will be available at: http://localhost:4000/oomlet/"
 echo "🔄 Live reload enabled - changes will auto-refresh"
 echo "🛑 Press Ctrl+C to stop the server"
 echo ""
 
-# Start the Jekyll server using Docker Compose
+# Start the Hugo server using Docker Compose
 if command -v docker-compose &> /dev/null; then
     docker-compose -f docker-compose.docs.yml up
 else

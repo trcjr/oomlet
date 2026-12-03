@@ -20,15 +20,13 @@ if [ ! -d "docs" ]; then
     exit 1
 fi
 
-# Check if Jekyll is installed
-if ! command -v jekyll &> /dev/null; then
-    echo "⚠️  Jekyll not found. Installing..."
-    echo "Please install Jekyll first:"
-    echo "  gem install jekyll bundler"
+# Check if Hugo is installed
+if ! command -v hugo &> /dev/null; then
+    echo "⚠️  Hugo not found."
+    echo "Please install Hugo first: https://gohugo.io/installation/"
     echo ""
     echo "Or on macOS with Homebrew:"
-    echo "  brew install ruby"
-    echo "  gem install jekyll bundler"
+    echo "  brew install hugo"
     exit 1
 fi
 
@@ -47,13 +45,10 @@ echo "📊 Copying coverage reports to docs directory..."
 rm -rf docs/jacoco
 cp -r target/site/jacoco docs/
 
-# Navigate to docs directory
-cd docs
-
-echo "🚀 Starting Jekyll server..."
+echo "🚀 Starting Hugo server..."
 echo "📱 Site will be available at: http://localhost:4000/oomlet/"
 echo "🛑 Press Ctrl+C to stop the server"
 echo ""
 
-# Start Jekyll server
-jekyll serve --host 0.0.0.0 --port 4000 --baseurl /oomlet
+# Start Hugo server
+hugo server --source docs --bind 127.0.0.1 --port 4000 --baseURL http://localhost:4000/oomlet/ --appendPort=false

@@ -42,57 +42,12 @@ echo "📊 Copying coverage reports to docs directory..."
 rm -rf docs/jacoco
 cp -r target/site/jacoco docs/
 
-# Create a temporary Dockerfile for Jekyll
-echo "🐳 Creating temporary Dockerfile for Jekyll..."
-cat > docs/Dockerfile.jekyll << 'EOF'
-FROM ruby:3.2-slim
-
-# Install system dependencies
-RUN apt-get update && apt-get install -y \
-    build-essential \
-    git \
-    && rm -rf /var/lib/apt/lists/*
-
-# Set working directory
-WORKDIR /site
-
-# Copy Gemfile and install dependencies
-COPY Gemfile Gemfile.lock* ./
-RUN bundle install
-
-# Copy site content
-COPY . .
-
-# Expose port
-EXPOSE 4000
-
-# Start Jekyll server
-CMD ["bundle", "exec", "jekyll", "serve", "--host", "0.0.0.0", "--port", "4000", "--baseurl", "/oomlet"]
-EOF
-
-# Create a temporary Gemfile.lock if it doesn't exist
-if [ ! -f "docs/Gemfile.lock" ]; then
-    echo "📦 Creating Gemfile.lock..."
-    cd docs
-    docker run --rm -v "$(pwd):/site" -w /site ruby:3.2-slim bash -c "
-        apt-get update && apt-get install -y build-essential git
-        bundle install
-    "
-    cd ..
-fi
-
-# Build the Docker image
-echo "🔨 Building Jekyll Docker image..."
-cd docs
-docker build -f Dockerfile.jekyll -t oomlet-jekyll .
-
-# Clean up temporary Dockerfile
-rm Dockerfile.jekyll
-
-echo "🚀 Starting Jekyll server in Docker..."
+echo "🚀 Starting Hugo server in Docker..."
 echo "📱 Site will be available at: http://localhost:4000/oomlet/"
 echo "🛑 Press Ctrl+C to stop the server"
 echo ""
 
-# Run the Jekyll container
-docker run --rm -p 4000:4000 -v "$(pwd):/site" oomlet-jekyll
+# Run the Hugo container
+docker run --rm -p 127.0.0.1:4000:4000 -v "$(pwd)/docs:/project" \
+    -w /project ghcr.io/gohugoio/hugo:v0.171.0 \
+    server --bind 0.0.0.0 --port 4000 --baseURL http://localhost:4000/oomlet/ --appendPort=false

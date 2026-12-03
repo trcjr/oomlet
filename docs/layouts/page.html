@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ .Title }} | {{ .Site.Title }}</title>
+    <style>
+        body { font-family: system-ui, sans-serif; line-height: 1.6; margin: 2rem auto; padding: 0 1rem; max-width: 70rem; color: #333; }
+        a { color: #5a67d8; }
+        pre { overflow-x: auto; padding: 1rem; background: #f8f9fa; }
+        table { border-collapse: collapse; }
+        th, td { padding: .5rem; border: 1px solid #ddd; }
+        img { max-width: 100%; }
+    </style>
+</head>
+<body>
+    <nav><a href="{{ "" | relURL }}">OOMlet</a></nav>
+    <main>{{ .Content }}</main>
+</body>
+</html>

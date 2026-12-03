@@ -27,6 +27,11 @@ if ! command -v docker &> /dev/null; then
     exit 1
 fi
 
+if ! command -v hugo &> /dev/null; then
+    echo "Hugo is required: https://gohugo.io/installation/"
+    exit 1
+fi
+
 # Build the project to generate coverage reports
 echo "🔨 Building project to generate coverage reports..."
 ./mvnw clean verify
@@ -41,6 +46,7 @@ fi
 echo "📊 Copying coverage reports to docs directory..."
 rm -rf docs/jacoco
 cp -r target/site/jacoco docs/
+hugo --source docs
 
 # Create a simple nginx configuration
 echo "🐳 Creating nginx configuration..."
@@ -86,4 +92,4 @@ echo "🛑 Press Ctrl+C to stop the server"
 echo ""
 
 # Run nginx container
-docker run --rm -p 4000:4000 -v "$(pwd)/docs:/usr/share/nginx/html" -v "$(pwd)/docs/nginx.conf:/etc/nginx/nginx.conf" nginx:alpine
+docker run --rm -p 4000:4000 -v "$(pwd)/docs/public:/usr/share/nginx/html:ro" -v "$(pwd)/docs/nginx.conf:/etc/nginx/nginx.conf:ro" nginx:alpine

@@ -13,7 +13,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
+  group: pages-${{ github.event_name == 'pull_request' && github.ref || 'deployment' }}
   cancel-in-progress: false
 
 jobs:
@@ -50,7 +50,6 @@ jobs:
   build:
     needs: test
     runs-on: ubuntu-latest
-    if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -72,38 +71,43 @@ jobs:
         run: ./mvnw clean verify
 
       - name: Setup Pages
+        if: github.event_name != 'pull_request'
         uses: actions/configure-pages@v6
 
-      - name: Setup Jekyll
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: '3.2'
-          bundler-cache: true
-
-      - name: Install Jekyll dependencies
+      - name: Install Hugo
+        env:
+          HUGO_VERSION: '0.171.0'
         run: |
-          cd docs
-          bundle install
+          curl --fail --location --retry 3 \
+            --output "$RUNNER_TEMP/hugo.tar.gz" \
+            "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          echo "1529ee0f88812ade2f8b3dbea82f5947e39af2e95e1d68b2c184deb066180150  $RUNNER_TEMP/hugo.tar.gz" | sha256sum --check
+          tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP" hugo
+          echo "$RUNNER_TEMP" >> "$GITHUB_PATH"
 
       - name: Copy coverage reports to docs
         run: |
           rm -rf docs/jacoco
           cp -r target/site/jacoco docs/
 
-      - name: Build Jekyll site
+      - name: Build Hugo site
         run: |
-          cd docs
-          bundle exec jekyll build
+          hugo --source docs --minify
+          test -s docs/public/index.html
+          test -s docs/public/jacoco/index.html
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./docs/_site
+          path: ./docs/public
 
   deploy:
     runs-on: ubuntu-latest
     needs: build
     if: github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop'
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
