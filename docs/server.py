@@ -15,13 +15,9 @@ class CustomHTTPRequestHandler(http.server.SimpleHTTPRequestHandler):
     def do_GET(self):
         # Handle the /oomlet/ base path
         if self.path.startswith('/oomlet/'):
-            self.path = self.path[8:]  # Remove /oomlet/ prefix
+            self.path = self.path[len('/oomlet'):]
         elif self.path == '/oomlet':
             self.path = '/'
-
-        # Serve index.html for directory requests
-        if self.path.endswith('/') or self.path == '':
-            self.path = '/index.html'
 
         return super().do_GET()
 
@@ -29,7 +25,7 @@ if __name__ == "__main__":
     PORT = 4000
 
     # Change to the directory containing this script
-    os.chdir(os.path.dirname(os.path.abspath(__file__)))
+    os.chdir(os.path.join(os.path.dirname(os.path.abspath(__file__)), "public"))
 
     with socketserver.TCPServer(("", PORT), CustomHTTPRequestHandler) as httpd:
         print(f"🚀 Server started at http://localhost:{PORT}/")

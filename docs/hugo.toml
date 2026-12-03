@@ -1,0 +1,15 @@
+baseURL = "https://trcjr.github.io/oomlet/"
+locale = "en-US"
+title = "OOMlet"
+disableKinds = ["taxonomy", "term", "rss", "sitemap"]
+
+[module]
+  [[module.mounts]]
+    source = "."
+    target = "content"
+    files = ["*.md"]
+
+  [[module.mounts]]
+    source = "."
+    target = "static"
+    files = ["robots.txt", "sitemap.xml", "jacoco/**"]

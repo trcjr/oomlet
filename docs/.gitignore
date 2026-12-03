@@ -1,8 +1,7 @@
-# Jekyll build artifacts
-_site/
-.sass-cache/
-.jekyll-cache/
-.jekyll-metadata
+# Hugo build artifacts
+public/
+resources/
+.hugo_build.lock
 
 # Coverage reports (will be copied from target/site during build)
 jacoco/
