@@ -72,7 +72,7 @@ jobs:
           ./mvnw clean verify
 
       - name: Upload Spring Boot JAR
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: oomlet-jar
           path: target/oomlet-${{ steps.version.outputs.version }}.jar
@@ -80,7 +80,7 @@ jobs:
           overwrite: true
 
       - name: Upload Test Results
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: test-results
           path: target/surefire-reports/
@@ -96,7 +96,7 @@ jobs:
       #     reporter: java-junit
 
       # - name: Upload Coverage Reports
-      #   uses: actions/upload-artifact@v4
+      #   uses: actions/upload-artifact@v7
       #   with:
       #     name: coverage-data
       #     path: |
@@ -159,7 +159,7 @@ jobs:
           mv oomlet-*.tgz helm-charts/
 
       - name: Upload Helm Chart
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: helm-charts
           path: helm-charts/
@@ -228,7 +228,7 @@ jobs:
           tar -czf ../../source.tar.gz .
 
       - name: Upload Source Archives
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: source-archives
           path: |
