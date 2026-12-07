@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: woke
         uses: get-woke/woke-action@v0
@@ -35,7 +35,7 @@ jobs:
       short_hash: ${{ steps.vars.outputs.short_hash }}
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set up Java
         uses: actions/setup-java@v6
@@ -107,7 +107,7 @@ jobs:
     needs: woke
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Set Git Short Hash
         id: vars
@@ -141,7 +141,7 @@ jobs:
       SHORT_HASH: ${{ needs.build-test.outputs.short_hash }}
     steps:
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Lint Helm Chart
         run: |
@@ -175,7 +175,7 @@ jobs:
           java-version: 21
 
       - name: Checkout Code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Cache Maven packages
         uses: actions/cache@v6
